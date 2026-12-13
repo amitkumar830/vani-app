@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080710">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>VANI — AI Assistant</title>
+</head>
+<body>
+  <main class="app">
+    <header><div class="brand">VANI</div><div class="status">YOUR PERSONAL AI</div></header>
+    <section class="hero">
+      <div class="orb-wrap"><div class="orb"><span>V</span></div></div>
+      <h1>Namaste, I'm VANI</h1>
+      <p id="status">Tap the microphone and talk to me.</p>
+    </section>
+    <section class="conversation" aria-live="polite">
+      <div class="bubble assistant" id="reply">Namaste! Main VANI hoon. Aaj main aapki kya madad kar sakti hoon?</div>
+      <div class="bubble user hidden" id="heard"></div>
+    </section>
+    <div class="controls">
+      <button id="mic" class="mic" aria-label="Start voice input"><span>🎙</span></button>
+      <button id="speak" class="secondary">🔊 Speak reply</button>
+    </div>
+    <div class="typed">
+      <input id="message" placeholder="Type in Hindi or English…" autocomplete="off">
+      <button id="send">Send</button>
+    </div>
+    <footer>VANI · Preview build · Online AI connection not yet configured</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
