@@ -35,11 +35,22 @@ async function submitText(text){
 }
 function speak(){
  if(!('speechSynthesis' in window)){statusEl.textContent='Spoken replies are not supported in this browser.';return;}
- speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(replyEl.textContent);
- u.lang=/[\u0900-\u097F]/.test(replyEl.textContent)?'hi-IN':'en-IN';
- u.rate=.94;speechSynthesis.speak(u);
-}
+ const u = new SpeechSynthesisUtterance(replyEl.textContent);
+u.lang = /[\u0900-\u097F]/.test(replyEl.textContent) ? 'hi-IN' : 'en-IN';
+u.rate = 0.94;
+
+const voices = speechSynthesis.getVoices();
+const hindiFemale = voices.find(v =>
+  /hi-IN/i.test(v.lang) &&
+  /female|lekha|aditi/i.test(v.name)
+);
+
+const hindiVoice = hindiFemale || voices.find(v => /hi-IN/i.test(v.lang));
+
+if (hindiVoice) u.voice = hindiVoice;
+
+speechSynthesis.speak(u);
+
 document.getElementById('send').addEventListener('click',()=>submitText(messageEl.value));
 messageEl.addEventListener('keydown',e=>{if(e.key==='Enter')submitText(messageEl.value)});
 document.getElementById('speak').addEventListener('click',speak);
